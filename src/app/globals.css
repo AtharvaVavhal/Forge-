@@ -106,6 +106,131 @@
   }
 }
 
+.site-curtain {
+  --curtain-progress: 0;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1400px;
+}
+
+.site-curtain.is-closed {
+  pointer-events: auto;
+}
+
+.site-curtain__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.1%;
+  overflow: hidden;
+  border-bottom: 3px solid rgba(12, 9, 10, 0.82);
+  background-color: #26171d;
+  background-image:
+    linear-gradient(90deg, rgba(8, 5, 6, 0.58), transparent 11%, rgba(255, 235, 215, 0.08) 18%, rgba(8, 5, 6, 0.2) 26%, transparent 39%, rgba(255, 235, 215, 0.07) 49%, rgba(8, 5, 6, 0.3) 58%, transparent 70%, rgba(255, 235, 215, 0.08) 82%, rgba(8, 5, 6, 0.5)),
+    repeating-linear-gradient(90deg, #211519 0 2vw, #3a2028 2.5vw 4.2vw, #28191e 4.8vw 6.5vw, #44242d 7vw 8vw, #24171b 8.7vw 10vw);
+  box-shadow: inset 0 1rem 2rem rgba(0, 0, 0, 0.26), inset 0 -1rem 2rem rgba(0, 0, 0, 0.24);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.site-curtain__panel--left {
+  left: 0;
+  border-right: 1px solid rgba(216, 183, 106, 0.45);
+}
+
+.site-curtain__panel--right {
+  right: 0;
+  border-left: 1px solid rgba(216, 183, 106, 0.45);
+  background-position: right center;
+}
+
+.site-curtain__seam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: min(58vh, 30rem);
+  background: linear-gradient(transparent, #e2c575 24%, #f6e4ac 50%, #e2c575 76%, transparent);
+  box-shadow: 0 0 1.6rem rgba(216, 183, 106, 0.72);
+  transform: translate(-50%, -50%);
+  opacity: calc(1 - var(--curtain-progress));
+  transition: opacity 180ms linear;
+}
+
+.site-curtain__mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #f3efe7;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+  transform: translate(-50%, -50%);
+  opacity: calc(1 - var(--curtain-progress));
+  transition: opacity 180ms linear;
+}
+
+.site-curtain__cue {
+  position: absolute;
+  bottom: clamp(1.5rem, 5vh, 3rem);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid rgba(216, 183, 106, 0.42);
+  border-radius: 999px;
+  background: rgba(23, 20, 15, 0.42);
+  color: #f3efe7;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  transform: translateX(-50%);
+  transition: opacity 180ms linear, border-color 180ms ease;
+  cursor: pointer;
+}
+
+.site-curtain__cue > span {
+  color: #e2c575;
+  font-size: 1rem;
+  line-height: 0.8;
+}
+
+.site-curtain__cue small {
+  color: rgba(243, 239, 231, 0.62);
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.site-curtain__cue:hover,
+.site-curtain__cue:focus-visible {
+  border-color: #e2c575;
+}
+
+.site-curtain.is-open .site-curtain__cue {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-curtain {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .site-curtain {
+    display: none;
+  }
+}
+
 /* Pure-CSS entrance for above-the-fold content (Hero, Header) — no JS
    dependency, so it plays even if hydration is slow or fails. Content is
    already in the DOM/accessibility tree; only the visual reveal is animated. */
@@ -234,6 +359,7 @@ h6 {
 
 .skip-link:focus {
   top: 0;
+  z-index: 1001;
 }
 
 /* ==================================================
