@@ -239,12 +239,21 @@ export default function Team() {
                           <span>{member.education}</span>
                           <span>{member.institution}</span>
                         </span>
-                        <span className="team-card__detail-block">
-                          <small className="mono">FOCUS</small>
-                          <span>{member.focus}</span>
-                        </span>
+                        {member.website ? (
+                          <span className="team-card__detail-block team-card__connect-block">
+                            <small className="mono">CONNECT</small>
+                            <span>rajcodex.xyz ↗</span>
+                          </span>
+                        ) : (
+                          <span className="team-card__detail-block">
+                            <small className="mono">FOCUS</small>
+                            <span>{member.focus}</span>
+                          </span>
+                        )}
                       </span>
-                      <span className="team-card__cue mono">TAP TO TURN ↗</span>
+                      <span className="team-card__cue mono">
+                        {member.website ? "TURN ↗" : "TAP TO TURN ↗"}
+                      </span>
                     </span>
                   </span>
                 </button>
@@ -257,7 +266,7 @@ export default function Team() {
                     tabIndex={isActive && flipped ? 0 : -1}
                     aria-label={`Visit ${member.name}'s website`}
                   >
-                    www.rajcodex.xyz ↗
+                    rajcodex.xyz ↗
                   </a>
                 )}
               </div>
