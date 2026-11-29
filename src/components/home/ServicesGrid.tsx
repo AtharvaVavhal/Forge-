@@ -5,6 +5,7 @@ import { useState } from "react";
 import Eyebrow from "@/components/Eyebrow";
 import Reveal from "@/components/Reveal";
 import HoverArrow from "@/components/HoverArrow";
+import DepthTilt from "@/components/DepthTilt";
 import { services, type Service } from "@/lib/content/services";
 
 const capabilityServices = services.filter(
@@ -87,12 +88,12 @@ export default function ServicesGrid() {
                   <span className="mono">{String(index + 1).padStart(2, "0")}</span><span className="services-showcase__name">{service.name}</span><span className="services-showcase__arrow" aria-hidden>↗</span>
                 </button>
                 <p className={`services-showcase__detail ${active ? "is-active" : ""}`}>{service.homeWhat}</p>
-                {active && <div className="services-showcase__mobile-stage"><CapabilityStage service={service} index={index} /></div>}
+                {active && <div className="services-showcase__mobile-stage"><DepthTilt className="depth-tilt--capability"><CapabilityStage service={service} index={index} /></DepthTilt></div>}
               </div>;
             })}
             <Link href="/services" className="services-showcase__all font-display group">See full service detail <HoverArrow /></Link>
           </div>
-          <div className="services-showcase__desktop-stage"><CapabilityStage key={activeService.slug} service={activeService} index={activeIndex} /></div>
+          <div className="services-showcase__desktop-stage"><DepthTilt className="depth-tilt--capability"><CapabilityStage key={activeService.slug} service={activeService} index={activeIndex} /></DepthTilt></div>
         </Reveal>
       </div>
     </section>

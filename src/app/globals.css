@@ -458,6 +458,61 @@ h6 {
   .forge-browser__mode::before, .forge-flow-line::after, .forge-task-list div:nth-child(2) i { animation: none !important; }
 }
 
+/* Shared pointer depth for interface studies and product previews. */
+.depth-tilt {
+  --depth-tilt-x: 0deg;
+  --depth-tilt-y: 0deg;
+  --depth-light-x: 50%;
+  --depth-light-y: 50%;
+  position: relative;
+  border-radius: 1rem;
+  transform: perspective(1200px) rotateX(var(--depth-tilt-x))
+    rotateY(var(--depth-tilt-y)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 220ms var(--ease-out-forge);
+  will-change: transform;
+}
+
+.depth-tilt::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--depth-light-x) var(--depth-light-y),
+    rgba(255, 232, 174, 0.2),
+    transparent 54%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 180ms var(--ease-out-forge);
+}
+
+.depth-tilt:hover::after {
+  opacity: 0.65;
+}
+
+.depth-tilt--work,
+.depth-tilt--capability,
+.depth-tilt--device,
+.depth-tilt--preview {
+  box-shadow: 0 22px 42px -34px rgba(23, 20, 15, 0.42);
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .depth-tilt {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .depth-tilt::after {
+    display: none;
+  }
+}
+
 /* ==================================================
    Services 2.0: interactive capability studies
    ================================================== */
@@ -630,6 +685,12 @@ h6 {
   perspective: 1200px;
   text-align: left;
   transform: translateZ(0);
+  transition: transform 180ms var(--ease-out-forge);
+}
+
+.team-card-wrap.is-active .team-card {
+  transform: rotateX(var(--depth-tilt-x, 0deg))
+    rotateY(var(--depth-tilt-y, 0deg)) translateZ(0);
 }
 
 .team-card:focus-visible {
@@ -662,6 +723,25 @@ h6 {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-shadow: 0 22px 45px -28px rgba(23, 20, 15, 0.6);
+}
+
+.team-card__face::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--depth-light-x, 50%) var(--depth-light-y, 50%),
+    rgba(255, 232, 174, 0.3),
+    transparent 52%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 180ms var(--ease-out-forge);
+}
+
+.team-card-wrap.is-active .team-card:hover .team-card__face::after {
+  opacity: 0.7;
 }
 
 .team-card__front {
@@ -883,7 +963,8 @@ h6 {
   }
 
   .team-card-wrap.is-active:hover .team-card {
-    transform: translateZ(8px);
+    transform: rotateX(var(--depth-tilt-x, 0deg))
+      rotateY(var(--depth-tilt-y, 0deg)) translateZ(8px);
   }
 }
 
@@ -924,8 +1005,11 @@ h6 {
     transition: none !important;
   }
 
-  .team-card-wrap:not(.is-active):hover,
-  .team-card-wrap.is-active:hover .team-card {
+  .team-card-wrap.is-active .team-card {
+    transform: translateZ(0);
+  }
+
+  .team-card-wrap:not(.is-active):hover {
     transform: translateX(calc(-50% + var(--card-x))) rotateZ(var(--card-rotate)) scale(var(--card-scale));
   }
 }

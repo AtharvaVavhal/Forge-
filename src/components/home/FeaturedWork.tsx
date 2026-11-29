@@ -3,6 +3,7 @@ import Eyebrow from "@/components/Eyebrow";
 import CornerMarks from "@/components/CornerMarks";
 import Reveal from "@/components/Reveal";
 import HoverArrow from "@/components/HoverArrow";
+import DepthTilt from "@/components/DepthTilt";
 import { technology } from "@/lib/content/caseStudy";
 
 export default function FeaturedWork() {
@@ -68,37 +69,39 @@ export default function FeaturedWork() {
 
           <Reveal variant="clip" delay={80} className="relative order-1 lg:order-2">
             <CornerMarks tone="ink" />
-            <div className="forge-work-preview">
-              <div className="forge-work-preview__top">
-                <span className="mono">RETENTION LOOP / SYSTEM MAP</span>
-                <span className="forge-work-preview__status">WORKFLOW</span>
-              </div>
-              <div className="forge-work-preview__body">
-                <div className="forge-work-preview__rail" aria-hidden>
-                  <i />
-                  <i />
-                  <i />
-                  <i />
+            <DepthTilt className="depth-tilt--work">
+              <div className="forge-work-preview">
+                <div className="forge-work-preview__top">
+                  <span className="mono">RETENTION LOOP / SYSTEM MAP</span>
+                  <span className="forge-work-preview__status">WORKFLOW</span>
                 </div>
-                <div className="forge-work-preview__canvas">
-                  <div className="forge-work-preview__headline">
-                    <span>Member activity</span>
-                    <strong>See the next action, not just the last check-in.</strong>
+                <div className="forge-work-preview__body">
+                  <div className="forge-work-preview__rail" aria-hidden>
+                    <i />
+                    <i />
+                    <i />
+                    <i />
                   </div>
-                  <div className="forge-work-preview__nodes" aria-hidden>
-                    <div><span>01</span>Attendance</div>
-                    <div><span>02</span>Inactivity</div>
-                    <div><span>03</span>Follow-up</div>
-                    <div><span>04</span>Renewal</div>
-                  </div>
-                  <div className="forge-work-preview__owner">
-                    <span className="mono">OWNER VISIBILITY</span>
-                    <div><i /><i /><i /><i /><i /></div>
+                  <div className="forge-work-preview__canvas">
+                    <div className="forge-work-preview__headline">
+                      <span>Member activity</span>
+                      <strong>See the next action, not just the last check-in.</strong>
+                    </div>
+                    <div className="forge-work-preview__nodes" aria-hidden>
+                      <div><span>01</span>Attendance</div>
+                      <div><span>02</span>Inactivity</div>
+                      <div><span>03</span>Follow-up</div>
+                      <div><span>04</span>Renewal</div>
+                    </div>
+                    <div className="forge-work-preview__owner">
+                      <span className="mono">OWNER VISIBILITY</span>
+                      <div><i /><i /><i /><i /><i /></div>
+                    </div>
                   </div>
                 </div>
+                <p className="forge-work-preview__caption mono">ILLUSTRATIVE CASE-STUDY SYSTEM MODEL</p>
               </div>
-              <p className="forge-work-preview__caption mono">ILLUSTRATIVE CASE-STUDY SYSTEM MODEL</p>
-            </div>
+            </DepthTilt>
           </Reveal>
         </div>
       </div>

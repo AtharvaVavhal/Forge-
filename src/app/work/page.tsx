@@ -5,6 +5,7 @@ import NookCardPreview from "@/components/nook/NookCardPreview";
 import KisanMitraCardPreview from "@/components/kisan-mitra/KisanMitraCardPreview";
 import Reveal from "@/components/Reveal";
 import HoverArrow from "@/components/HoverArrow";
+import DepthTilt from "@/components/DepthTilt";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -112,7 +113,7 @@ export default function WorkPage() {
               className="block focus:outline-none"
               aria-label="Read Nook case study"
             >
-              <NookCardPreview />
+              <DepthTilt className="depth-tilt--preview"><NookCardPreview /></DepthTilt>
             </Link>
           </div>
         </Reveal>
@@ -166,7 +167,7 @@ export default function WorkPage() {
               className="block focus:outline-none"
               aria-label="Read Kisan Mitra case study"
             >
-              <KisanMitraCardPreview />
+              <DepthTilt className="depth-tilt--preview"><KisanMitraCardPreview /></DepthTilt>
             </Link>
           </div>
         </Reveal>

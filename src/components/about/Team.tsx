@@ -69,6 +69,28 @@ export default function Team() {
     }
   }
 
+  function handleCardPointerMove(
+    event: React.PointerEvent<HTMLButtonElement>,
+    index: number
+  ) {
+    if (event.pointerType !== "mouse" || index !== activeIndex) return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+    event.currentTarget.style.setProperty("--depth-tilt-x", `${((0.5 - y) * 8).toFixed(2)}deg`);
+    event.currentTarget.style.setProperty("--depth-tilt-y", `${((x - 0.5) * 10).toFixed(2)}deg`);
+    event.currentTarget.style.setProperty("--depth-light-x", `${(x * 100).toFixed(1)}%`);
+    event.currentTarget.style.setProperty("--depth-light-y", `${(y * 100).toFixed(1)}%`);
+  }
+
+  function resetCardPointer(event: React.PointerEvent<HTMLButtonElement>) {
+    event.currentTarget.style.setProperty("--depth-tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--depth-tilt-y", "0deg");
+    event.currentTarget.style.setProperty("--depth-light-x", "50%");
+    event.currentTarget.style.setProperty("--depth-light-y", "50%");
+  }
+
   function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || event.pointerType !== "touch") return;
 
@@ -193,6 +215,9 @@ export default function Team() {
                   aria-pressed={isActive && flipped}
                   tabIndex={isVisible ? 0 : -1}
                   onKeyDown={(event) => handleCardKeyDown(event, index)}
+                  onPointerEnter={(event) => handleCardPointerMove(event, index)}
+                  onPointerMove={(event) => handleCardPointerMove(event, index)}
+                  onPointerLeave={resetCardPointer}
                   onClick={(event) => {
                     if (!isActive) {
                       selectMember(index);
