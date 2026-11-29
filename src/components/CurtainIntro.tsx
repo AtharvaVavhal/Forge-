@@ -17,31 +17,35 @@ export default function CurtainIntro() {
     const rightPanel = rightPanelRef.current;
     if (!curtain || !leftPanel || !rightPanel) return;
 
+    const activeCurtain: HTMLDivElement = curtain;
+    const activeLeftPanel: HTMLSpanElement = leftPanel;
+    const activeRightPanel: HTMLSpanElement = rightPanel;
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedMotion.matches) {
       currentProgress.current = 1;
       targetProgress.current = 1;
-      curtain.classList.add("is-open");
+      activeCurtain.classList.add("is-open");
       return;
     }
 
     function renderProgress() {
       const current = currentProgress.current;
-      curtain.style.setProperty("--curtain-progress", current.toFixed(3));
-      leftPanel.style.transform = `translate3d(${-current * 100}%, 0, 0) rotateY(${-current * 5}deg) scaleX(${1 - current * 0.025})`;
-      rightPanel.style.transform = `translate3d(${current * 100}%, 0, 0) rotateY(${current * 5}deg) scaleX(${1 - current * 0.025})`;
-      const cue = curtain.querySelector<HTMLButtonElement>(".site-curtain__cue");
+      activeCurtain.style.setProperty("--curtain-progress", current.toFixed(3));
+      activeLeftPanel.style.transform = `translate3d(${-current * 100}%, 0, 0) rotateY(${-current * 5}deg) scaleX(${1 - current * 0.025})`;
+      activeRightPanel.style.transform = `translate3d(${current * 100}%, 0, 0) rotateY(${current * 5}deg) scaleX(${1 - current * 0.025})`;
+      const cue = activeCurtain.querySelector<HTMLButtonElement>(".site-curtain__cue");
 
       if (current >= 0.995) {
-        curtain.classList.add("is-open");
-        curtain.classList.remove("is-closed");
+        activeCurtain.classList.add("is-open");
+        activeCurtain.classList.remove("is-closed");
         if (cue) {
           cue.tabIndex = -1;
           if (document.activeElement === cue) cue.blur();
         }
       } else {
-        curtain.classList.remove("is-open");
-        curtain.classList.add("is-closed");
+        activeCurtain.classList.remove("is-open");
+        activeCurtain.classList.add("is-closed");
         if (cue) cue.tabIndex = 0;
       }
     }
