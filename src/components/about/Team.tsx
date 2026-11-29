@@ -176,6 +176,8 @@ export default function Team() {
                 key={member.name}
                 role="listitem"
                 className={`team-card-wrap ${isActive ? "is-active" : ""} ${
+                  isActive && flipped ? "is-flipped" : ""
+                } ${
                   isVisible ? "is-visible" : ""
                 }`}
                 style={getCardStyle(relativePosition)}
@@ -246,6 +248,18 @@ export default function Team() {
                     </span>
                   </span>
                 </button>
+                {member.website && (
+                  <a
+                    className="team-card__site-link mono"
+                    href={member.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isActive && flipped ? 0 : -1}
+                    aria-label={`Visit ${member.name}'s website`}
+                  >
+                    www.rajcodex.xyz ↗
+                  </a>
+                )}
               </div>
             );
           })}

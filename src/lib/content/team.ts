@@ -4,6 +4,7 @@ export type TeamMember = {
   education: string;
   institution: string;
   focus: string;
+  website?: string;
 };
 
 export const team: TeamMember[] = [
@@ -51,9 +52,10 @@ export const team: TeamMember[] = [
   },
   {
     name: "Raj Salunkhe",
-    role: "Full-Stack Engineer",
+    role: "Software Engineer · Data Systems",
     education: "B.Tech. Computer Engineering (Data Science)",
     institution: "Vishwakarma Institute of Technology, Pune",
     focus: "Frontend · Backend · Engineering",
+    website: "https://www.rajcodex.xyz",
   },
 ];
